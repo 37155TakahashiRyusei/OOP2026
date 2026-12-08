@@ -1,0 +1,24 @@
+﻿@model List<Library.Models.BookSearchResult>
+
+<h2>検索結果</h2>
+
+@foreach (var book in Model) {
+    <div style="border:1px solid gray;
+        padding:10px;
+        margin:10px;">
+
+        <img src="@book.ThumbnailUrl"
+             width="100" />
+
+        <h3>@book.Title</h3>
+
+        <p>
+            <b>著者:</b>
+            @book.Author
+        </p>
+
+        <p>
+            @book.Description
+        </p>
+    </div>
+}

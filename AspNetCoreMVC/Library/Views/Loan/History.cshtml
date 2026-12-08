@@ -1,0 +1,35 @@
+﻿<table border="1" style="border-collapse:collapse;">
+    <tr>
+        <th style="padding:8px;">書籍名</th>
+        <th style="padding:8px;">貸出日</th>
+        <th style="padding:8px;">状態</th>
+        <th style="padding:8px;">操作</th>
+    </tr>
+
+    @foreach (var book in Model) {
+        <tr>
+
+            <td>@book.Title</td>
+
+            <td>
+                @book.LoanDate.ToString("yyyy/MM/dd")
+            </td>
+
+            <td>
+                @(book.IsReturned
+                    ? "返却済"
+                    : "貸出中")
+            </td>
+
+            <td>
+                @if (!book.IsReturned) {
+                    <a asp-action="Return"
+                       asp-route-id="@book.Id">
+                        返却
+                    </a>
+                }
+            </td>
+
+        </tr>
+    }
+</table>

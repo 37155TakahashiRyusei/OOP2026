@@ -1,0 +1,20 @@
+﻿@model List<Library.Models.BookSearchResult>
+
+<h2>本一覧</h2>
+
+@foreach (var book in Model) {
+    <div>
+
+        <h3>@book.Title</h3>
+
+        <p>@book.Author</p>
+
+        <a asp-action="Details"
+           asp-route-id="@book.Id">
+            詳細
+        </a>
+
+    </div>
+
+    <hr />
+}

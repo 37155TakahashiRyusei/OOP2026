@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Chapter00", "Chapter00", "{DDB4EF12-CC4E-5E88-E6FC-71A802F4DE97}"
 EndProject
@@ -188,6 +188,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "VibeCoding", "VibeCoding", "{30918E19-C192-4BBF-A866-93A1BC780446}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherApp", "VibeCoding\WeatherApp\WeatherApp.csproj", "{682F9F32-C56B-4CB5-BA9C-7341EC844A71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Library", "AspNetCoreMVC\Library\Library.csproj", "{F4F6019E-ADC4-439F-ABFC-FCBF426F850D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -419,6 +421,10 @@ Global
 		{682F9F32-C56B-4CB5-BA9C-7341EC844A71}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{682F9F32-C56B-4CB5-BA9C-7341EC844A71}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{682F9F32-C56B-4CB5-BA9C-7341EC844A71}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4F6019E-ADC4-439F-ABFC-FCBF426F850D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4F6019E-ADC4-439F-ABFC-FCBF426F850D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4F6019E-ADC4-439F-ABFC-FCBF426F850D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4F6019E-ADC4-439F-ABFC-FCBF426F850D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -501,6 +507,7 @@ Global
 		{01CAD486-EC48-453C-90AE-741262093291} = {50019404-7647-4846-8AB8-8C4441BF9781}
 		{948B4F0E-92BE-482E-A37F-199A7649BB67} = {E2AF48FB-453C-41EF-9572-ECB5DDE39ED2}
 		{682F9F32-C56B-4CB5-BA9C-7341EC844A71} = {30918E19-C192-4BBF-A866-93A1BC780446}
+		{F4F6019E-ADC4-439F-ABFC-FCBF426F850D} = {ED98AD22-CF53-4D10-A4F6-25BCB406B4B7}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EDE9C908-400E-4BB0-A9EC-FB1C2CD5028E}

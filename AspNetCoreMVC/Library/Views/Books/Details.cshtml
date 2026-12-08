@@ -1,0 +1,33 @@
+﻿@model Library.Models.BookSearchResult
+
+<h2>@Model.Title</h2>
+
+<p>
+    <strong>著者:</strong>
+    @Model.Author
+</p>
+
+<p>
+    <strong>説明:</strong>
+    @Model.Description
+</p>
+
+<form asp-controller="Loan"
+      asp-action="Borrow"
+      method="post">
+
+    <input type="hidden"
+           name="title"
+           value="@Model.Title" />
+
+    <button type="submit">
+        貸出する
+    </button>
+
+</form>
+
+<br />
+
+<a asp-action="Index">
+    本一覧へ戻る
+</a>
