@@ -1,4 +1,6 @@
-﻿<h1>図書館システム</h1>
+﻿@model List<Library.Models.Ranking>
+
+<h1>図書館システム</h1>
 
 <div>
     <a asp-controller="Books"
@@ -24,3 +26,29 @@
         予約一覧
     </a>
 </div>
+
+<h3>人気ランキング</h3>
+
+<table border="1" style="border-collapse:collapse;">
+
+    <tr>
+        <th>順位</th>
+        <th>書籍名</th>
+        <th>貸出回数</th>
+    </tr>
+
+    @foreach (var item in Model) {
+        <tr>
+
+            <td>@item.Rank</td>
+
+            <td>@item.Title</td>
+
+            <td>@item.LoanCount</td>
+
+        </tr>
+    }
+
+</table>
+
+<br />

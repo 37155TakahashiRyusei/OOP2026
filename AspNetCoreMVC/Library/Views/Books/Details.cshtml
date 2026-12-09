@@ -12,34 +12,45 @@
     @Model.Description
 </p>
 
-<form asp-controller="Loan"
-      asp-action="Borrow"
-      method="post">
+@if (Model.IsLoaned) {
+    <p style="color:red;">
+        現在貸出中です
+    </p>
 
-    <input type="hidden"
-           name="title"
-           value="@Model.Title" />
+    @if ((bool)ViewBag.IsReserved) {
+        <p style="color:blue;">
+            予約済みです
+        </p>
+    } else {
+        <form asp-controller="Reservation"
+        asp-action="Create"
+        method="post">
 
-    <button type="submit">
-        貸出する
-    </button>
+            <input type="hidden"
+            name="title"
+            value="@Model.Title" />
 
-</form>
+            <button type="submit">
+                予約する
+            </button>
 
-<form asp-controller="Reservation"
-      asp-action="Create"
-      method="post">
+        </form>
+    }
 
-    <input type="hidden"
-           name="title"
-           value="@Model.Title" />
+} else {
+    <form asp-controller="Loan"
+    asp-action="Borrow"
+    method="post">
 
-    <button type="submit">
-        予約する
-    </button>
+        <input type="hidden"
+        name="title"
+        value="@Model.Title" />
 
-</form>
-
+        <button type="submit">
+            貸出する
+        </button>
+    </form>
+}
 
 <a asp-action="Index">
     本一覧へ戻る

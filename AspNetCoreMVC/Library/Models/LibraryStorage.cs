@@ -1,7 +1,6 @@
 ﻿namespace Library.Models {
     public static class LibraryStorage {
-        public static List<BookSearchResult> Books = new()
-        {
+        public static List<BookSearchResult> Books = new() {
             new()
             {
                 Id = 1,
@@ -46,5 +45,30 @@
         public static List<LoanBook> Loans = new();
 
         public static List<Reservation> Reservations = new();
+
+        public static List<Ranking> Rankings = new() {
+        
+            new()
+            {
+                Rank = 1,
+                Title = "リーダブルコード",
+                LoanCount = 15
+            },
+
+            new()
+            {
+                Rank = 2,
+                Title = "達人プログラマー",
+                LoanCount = 11
+            },
+
+            new()
+            {
+                Rank = 3,
+                Title = "C# 12 入門",
+                LoanCount = 9
+            }
+
+        };
     }
 }
