@@ -2,19 +2,56 @@
 
 <h2>本一覧</h2>
 
-@foreach (var book in Model) {
-    <div>
+<form method="get">
 
-        <h3>@book.Title</h3>
+    <div class="input-group mb-3">
 
-        <p>@book.Author</p>
+        <input type="text"
+               name="keyword"
+               class="form-control"
+               placeholder="本を検索">
 
-        <a asp-action="Details"
-           asp-route-id="@book.Id">
-            詳細
-        </a>
+        <button class="btn btn-primary"
+                type="submit">
+
+            検索
+
+        </button>
 
     </div>
 
-    <hr />
-}
+</form>
+
+<div class="row">
+
+    @foreach (var book in Model) {
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        @book.Title
+                    </h5>
+
+                    <p class="card-text">
+                        著者: @book.Author
+                    </p>
+
+                    <a asp-action="Details"
+                       asp-route-id="@book.Id"
+                       class="btn btn-primary">
+
+                        詳細を見る
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

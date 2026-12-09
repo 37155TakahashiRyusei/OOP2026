@@ -45,5 +45,32 @@
         public static List<LoanBook> Loans = new();
 
         public static List<Reservation> Reservations = new();
+
+        public static List<Recommendation> Recommendations = new()
+        {
+            new()
+            {
+                SourceTitle = "リーダブルコード",
+                RecommendedTitle = "達人プログラマー"
+            },
+
+            new()
+            {
+                SourceTitle = "達人プログラマー",
+                RecommendedTitle = "独習ASP.NET Core"
+            },
+
+            new()
+            {
+                SourceTitle = "C# 12 入門",
+                RecommendedTitle = "独習ASP.NET Core"
+            },
+
+            new()
+            {
+                SourceTitle = "SQL 第2版 ゼロからはじめるデータベース操作",
+                RecommendedTitle = "C# 12 入門"
+            }
+        };
     }
 }

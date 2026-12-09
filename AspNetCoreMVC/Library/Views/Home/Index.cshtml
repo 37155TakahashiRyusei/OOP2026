@@ -3,6 +3,17 @@
 <h1>図書館システム</h1>
 
 <div>
+
+    <a asp-controller="MyPage"
+       asp-action="Index">
+
+        マイページ
+
+    </a>
+
+</div>
+
+<div>
     <a asp-controller="Books"
        asp-action="Index">
         本を探す
@@ -25,6 +36,17 @@
        asp-action="Index">
         予約一覧
     </a>
+</div>
+
+<div>
+
+    <a asp-controller="Recommendation"
+       asp-action="Index">
+
+        おすすめ本
+
+    </a>
+
 </div>
 
 <h3>人気ランキング</h3>
@@ -50,5 +72,3 @@
     }
 
 </table>
-
-<br />

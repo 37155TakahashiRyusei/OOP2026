@@ -13,6 +13,7 @@
     <tr>
         <th>書籍名</th>
         <th>予約日</th>
+        <th>操作</th>
     </tr>
 
     @foreach (var item in Model) {
@@ -23,6 +24,13 @@
                 @item.ReservedAt.ToString("yyyy/MM/dd")
             </td>
         </tr>
+
+        <tc>
+            <a asp-action="Cancel"
+               asp-route-id="@item.Id">
+                キャンセル
+            </a>
+        </tc>
     }
 
 </table>

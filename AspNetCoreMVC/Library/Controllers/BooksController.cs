@@ -11,8 +11,18 @@ namespace Library.Controllers {
             _googleBooksService = googleBooksService;
         }
 
-        public IActionResult Index() {
-            return View(LibraryStorage.Books);
+        public IActionResult Index(string keyword) {
+            var books = LibraryStorage.Books;
+
+            if (!string.IsNullOrWhiteSpace(keyword)) {
+                books = books
+                    .Where(x =>
+                        x.Title.Contains(keyword,
+                        StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            return View(books);
         }
 
         public IActionResult Details(int id) {

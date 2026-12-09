@@ -21,5 +21,18 @@ namespace Library.Controllers {
         public IActionResult Index() {
             return View(LibraryStorage.Reservations);
         }
+
+        public IActionResult Cancel(int id) {
+            var reservation = LibraryStorage.Reservations
+                .FirstOrDefault(x => x.Id == id);
+
+            if (reservation != null) {
+                LibraryStorage.Reservations.Remove(reservation);
+            }
+
+            TempData["Message"] = "予約をキャンセルしました";
+
+            return RedirectToAction("Index");
+        }
     }
 }
