@@ -3,11 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Library.Controllers {
     public class LoanController : Controller {
-        private static List<LoanBook> _loanBooks = new();
 
         [HttpPost]
         public IActionResult Borrow(string title) {
-            bool alreadyLoaned = _loanBooks.Any(x =>x.Title == title && !x.IsReturned);
+            bool alreadyLoaned = LibraryStorage.Loans.Any(x =>x.Title == title && !x.IsReturned);
 
             if (alreadyLoaned) {
                 TempData["Message"] =
@@ -16,8 +15,8 @@ namespace Library.Controllers {
                 return RedirectToAction("History");
             }
 
-            _loanBooks.Add(new LoanBook {
-                Id = _loanBooks.Count + 1,
+            LibraryStorage.Loans.Add(new LoanBook {
+                Id = LibraryStorage.Loans.Count + 1,
                 Title = title,
                 LoanDate = DateTime.Now,
                 IsReturned = false
@@ -30,11 +29,11 @@ namespace Library.Controllers {
         }
 
         public IActionResult History() {
-            return View(_loanBooks);
+            return View(LibraryStorage.Loans);
         }
 
         public IActionResult Return(int id) {
-            var book = _loanBooks.FirstOrDefault(x => x.Id == id);
+            var book = LibraryStorage.Loans.FirstOrDefault(x => x.Id == id);
 
             if (book != null) {
                 book.IsReturned = true;

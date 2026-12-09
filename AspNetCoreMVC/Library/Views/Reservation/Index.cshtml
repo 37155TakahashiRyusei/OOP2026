@@ -1,0 +1,28 @@
+﻿@model List<Library.Models.Reservation>
+
+<h2>予約一覧</h2>
+
+@if (TempData["Message"] != null) {
+    <p style="color:green;">
+        @TempData["Message"]
+    </p>
+}
+
+<table border="1">
+
+    <tr>
+        <th>書籍名</th>
+        <th>予約日</th>
+    </tr>
+
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Title</td>
+
+            <td>
+                @item.ReservedAt.ToString("yyyy/MM/dd")
+            </td>
+        </tr>
+    }
+
+</table>

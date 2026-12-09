@@ -9,5 +9,7 @@
 
         public string ThumbnailUrl { get; set; } = "";
         public string Category { get; set; } = "";
+        public bool IsLoaned { get; set; }
+
     }
 }

@@ -26,7 +26,20 @@
 
 </form>
 
-<br />
+<form asp-controller="Reservation"
+      asp-action="Create"
+      method="post">
+
+    <input type="hidden"
+           name="title"
+           value="@Model.Title" />
+
+    <button type="submit">
+        予約する
+    </button>
+
+</form>
+
 
 <a asp-action="Index">
     本一覧へ戻る

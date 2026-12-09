@@ -1,4 +1,10 @@
-﻿<table border="1" style="border-collapse:collapse;">
+﻿@if (TempData["Message"] != null) {
+    <p style="color:red; font-weight:bold;">
+        @TempData["Message"]
+    </p>
+}
+
+<table border="1" style="border-collapse:collapse;">
     <tr>
         <th style="padding:8px;">書籍名</th>
         <th style="padding:8px;">貸出日</th>
