@@ -5,12 +5,16 @@ using System.Diagnostics;
 namespace Library.Controllers {
     public class HomeController : Controller {
         public IActionResult Index() {
-            var rankings = LibraryStorage.Loans.GroupBy(x => x.Title).Select(g => new Ranking {
-                    Title = g.Key,
-                    LoanCount = g.Count()
+            if (string.IsNullOrEmpty(
+                LibraryStorage.CurrentUser)) {
+                return RedirectToAction(
+                    "Index",
+                    "Login");
             }
-            
-            ).OrderByDescending(x => x.LoanCount).Take(3).ToList();
+
+            var rankings = LibraryStorage.Loans.GroupBy(x => x.Title).Select(g => new Ranking{
+                Title = g.Key, LoanCount = g.Count()
+            }).OrderByDescending(x => x.LoanCount).Take(3).ToList();
 
             for (int i = 0; i < rankings.Count; i++) {
                 rankings[i].Rank = i + 1;

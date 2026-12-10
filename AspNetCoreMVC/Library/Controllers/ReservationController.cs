@@ -8,6 +8,7 @@ namespace Library.Controllers {
         public IActionResult Create(string title) {
             LibraryStorage.Reservations.Add(new Reservation {
                 Id = LibraryStorage.Reservations.Count + 1,
+                UserName = LibraryStorage.CurrentUser,
                 Title = title,
                 ReservedAt = DateTime.Now
             });

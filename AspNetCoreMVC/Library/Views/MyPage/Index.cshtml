@@ -6,79 +6,85 @@
 
 <h3>貸出中の本</h3>
 
-@if (!LibraryStorage.Loans.Any(x => !x.IsReturned)) {
+@if (!LibraryStorage.Loans.Any(x => x.UserName == LibraryStorage.CurrentUser && !x.IsReturned)) {
     <p>貸出中の本はありません。</p>
-} else {
-    <table border="1">
+    } else {
+        <table border="1">
 
-        <tr>
-            <th>書籍名</th>
-            <th>貸出日</th>
-        </tr>
-
-        @foreach (var book in LibraryStorage.Loans.Where(x => !x.IsReturned)) {
             <tr>
-                <td>@book.Title</td>
-
-                <td>
-                    @book.LoanDate.ToString("yyyy/MM/dd")
-                </td>
+                <th>書籍名</th>
+                <th>貸出日</th>
             </tr>
-        }
 
-    </table>
+            @foreach (var book in LibraryStorage.Loans
+                    .Where(x =>
+                    x.UserName == LibraryStorage.CurrentUser
+                    && !x.IsReturned)) {
+
+                <tr>
+                    <td>@book.Title</td>
+
+                    <td>
+                        @book.LoanDate.ToString("yyyy/MM/dd")
+                    </td>
+
+                </tr>
+            }
+
+
+        </table>
 }
 
 <hr />
 
 <h3>返却済みの本</h3>
 
-@if (!LibraryStorage.Loans.Any(x => x.IsReturned)) {
+@if (!LibraryStorage.Loans.Any(x => x.UserName == LibraryStorage.CurrentUser && x.IsReturned)) {
     <p>返却済みの本はありません。</p>
-} else {
-    <table border="1">
+    } else {
+        <table border="1">
 
-        <tr>
-            <th>書籍名</th>
-            <th>貸出日</th>
-        </tr>
-
-        @foreach (var book in LibraryStorage.Loans.Where(x => x.IsReturned)) {
             <tr>
-                <td>@book.Title</td>
-
-                <td>
-                    @book.LoanDate.ToString("yyyy/MM/dd")
-                </td>
+                <th>書籍名</th>
+                <th>貸出日</th>
             </tr>
-        }
 
-    </table>
+            @foreach (var book in LibraryStorage.Loans.Where(x => x.UserName == LibraryStorage.CurrentUser && x.IsReturned)) {
+                <tr>
+                    <td>@book.Title</td>
+
+                    <td>
+                        @book.LoanDate.ToString("yyyy/MM/dd")
+                    </td>
+                </tr>
+            }
+
+        </table>
 }
 
 <hr />
 
 <h3>予約中の本</h3>
 
-@if (!LibraryStorage.Reservations.Any()) {
+@if (!LibraryStorage.Reservations.Any(x => x.UserName == LibraryStorage.CurrentUser)) {
     <p>予約中の本はありません。</p>
-} else {
-    <table border="1">
+    } else {
+        <table border="1">
 
-        <tr>
-            <th>書籍名</th>
-            <th>予約日</th>
-        </tr>
-
-        @foreach (var item in LibraryStorage.Reservations) {
             <tr>
-                <td>@item.Title</td>
-
-                <td>
-                    @item.ReservedAt.ToString("yyyy/MM/dd")
-                </td>
+                <th>書籍名</th>
+                <th>予約日</th>
             </tr>
-        }
 
-    </table>
+            @foreach (var item in LibraryStorage.Reservations.Where(x => x.UserName == LibraryStorage.CurrentUser)) {
+                <tr>
+                    <td>@item.Title</td>
+
+                    <td>
+                        @item.ReservedAt.ToString("yyyy/MM/dd")
+                    </td>
+                </tr>
+            }
+
+        </table>
 }

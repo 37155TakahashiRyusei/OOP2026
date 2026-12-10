@@ -72,5 +72,8 @@
                 RecommendedTitle = "C# 12 入門"
             }
         };
+
+        public static string CurrentUser = "User01";
+
     }
 }

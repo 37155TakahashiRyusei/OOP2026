@@ -17,6 +17,7 @@ namespace Library.Controllers {
 
             LibraryStorage.Loans.Add(new LoanBook {
                 Id = LibraryStorage.Loans.Count + 1,
+                UserName = LibraryStorage.CurrentUser,
                 Title = title,
                 LoanDate = DateTime.Now,
                 IsReturned = false
