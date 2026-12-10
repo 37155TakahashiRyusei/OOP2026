@@ -20,17 +20,80 @@
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                🏠 ホーム
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark"
+                               asp-controller="Books"
+                               asp-action="Index">
+                                📚 本一覧
+                            </a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="MyPage"
+                               asp-action="Index">
+                                👤 マイページ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Loan"
+                               asp-action="History">
+                                📖 貸出履歴
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Reservation"
+                               asp-action="Index">
+                                📋 予約一覧
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Recommendation"
+                               asp-action="Index">
+                                ⭐ おすすめ
+                            </a>
+                        </li>
+
                     </ul>
+
+                    <div class="d-flex">
+
+                        <span class="navbar-text me-3">
+
+                            ログイン中:
+                            @Library.Models.LibraryStorage.CurrentUser
+
+                        </span>
+
+                        <a class="btn btn-outline-danger"
+                           asp-controller="Login"
+                           asp-action="Logout">
+
+                            ログアウト
+
+                        </a>
+
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()

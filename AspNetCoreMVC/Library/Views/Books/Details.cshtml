@@ -1,57 +1,116 @@
 ﻿@model Library.Models.BookSearchResult
 
-<h2>@Model.Title</h2>
+<div class="container">
 
-<p>
-    <strong>著者:</strong>
-    @Model.Author
-</p>
+    <div class="row justify-content-center">
 
-<p>
-    <strong>説明:</strong>
-    @Model.Description
-</p>
+        <div class="col-md-8">
 
-@if (Model.IsLoaned) {
-    <p style="color:red;">
-        現在貸出中です
-    </p>
+            <div class="card shadow-lg mt-4">
 
-    @if ((bool)ViewBag.IsReserved) {
-        <p style="color:blue;">
-            予約済みです
-        </p>
-    } else {
-        <form asp-controller="Reservation"
-        asp-action="Create"
-        method="post">
+                <div class="card-header bg-primary text-white">
 
-            <input type="hidden"
-            name="title"
-            value="@Model.Title" />
+                    <h3 class="mb-0">
+                        @Model.Title
+                    </h3>
 
-            <button type="submit">
-                予約する
-            </button>
+                </div>
 
-        </form>
-    }
+                <div class="card-body">
 
-} else {
-    <form asp-controller="Loan"
-    asp-action="Borrow"
-    method="post">
+                    <h5 class="card-title">
+                        著者
+                    </h5>
 
-        <input type="hidden"
-        name="title"
-        value="@Model.Title" />
+                    <p class="card-text">
+                        @Model.Author
+                    </p>
 
-        <button type="submit">
-            貸出する
-        </button>
-    </form>
-}
+                    <hr />
 
-<a asp-action="Index">
-    本一覧へ戻る
-</a>
+                    <h5 class="card-title">
+                        書籍説明
+                    </h5>
+
+                    <p class="card-text">
+                        @Model.Description
+                    </p>
+
+                    <hr />
+
+                    @if (Model.IsLoaned) {
+                        <div class="alert alert-danger">
+
+                            現在貸出中です
+
+                        </div>
+
+                        @if ((bool)ViewBag.IsReserved) {
+                            <div class="alert alert-info">
+
+                                この本は予約済みです
+
+                            </div>
+                                } else {
+                                    <form asp-controller="Reservation"
+                                          asp-action="Create"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="title"
+                                               value="@Model.Title" />
+
+                                        <button type="submit"
+                                                class="btn btn-warning">
+
+                                            予約する
+
+                                        </button>
+
+                                    </form>
+                        }
+                            } else {
+                                <div class="alert alert-success">
+
+                                    貸出可能です
+
+                                </div>
+
+                        <form asp-controller="Loan"
+                              asp-action="Borrow"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="title"
+                                   value="@Model.Title" />
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                貸出する
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+                <div class="card-footer">
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+
+                        本一覧へ戻る
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

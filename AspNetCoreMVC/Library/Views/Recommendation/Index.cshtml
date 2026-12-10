@@ -1,40 +1,64 @@
 ﻿@model List<Library.Models.BookSearchResult>
 
-<h2>あなたへのおすすめ</h2>
+<div class="container">
 
-@if (!Model.Any()) {
-    <p>まだおすすめはありません</p>
-} else {
-    <ul>
+    <h2 class="mb-4">
+        あなたへのおすすめ
+    </h2>
 
-        @foreach (var book in Model) {
-            bool isLoaned =
-                Library.Models.LibraryStorage.Loans.Any(x =>
-                    x.Title == book.Title &&
-                    !x.IsReturned);
+    @if (!Model.Any()) {
+        <div class="alert alert-info">
+            まだおすすめはありません
+        </div>
+    } else {
+        <div class="row">
 
-            <li>
+            @foreach (var book in Model) {
+                bool isLoaned = Library.Models.LibraryStorage.Loans.Any(x => x.Title == book.Title && !x.IsReturned);
 
-                <a asp-controller="Books"
-                   asp-action="Details"
-                   asp-route-id="@book.Id">
+                <div class="col-md-4 mb-4">
 
-                    @book.Title
+                    <div class="card shadow-sm h-100">
 
-                </a>
+                        <div class="card-body">
 
-                @if (isLoaned) {
-                    <span style="color:red;">
-                        （貸出中）
-                    </span>
-                } else {
-                    <span style="color:green;">
-                        （貸出可能）
-                    </span>
-                }
+                            <h5 class="card-title">
+                                @book.Title
+                            </h5>
 
-            </li>
-        }
+                            <p class="card-text">
+                                @book.Author
+                            </p>
 
-    </ul>
-}
+                            @if (isLoaned) {
+                                <span class="badge bg-danger">
+                                    貸出中
+                                </span>
+                            } else {
+                                <span class="badge bg-success">
+                                    貸出可能
+                                </span>
+                            }
+
+                            <hr />
+
+                            <a asp-controller="Books"
+                               asp-action="Details"
+                               asp-route-id="@book.Id"
+                               class="btn btn-primary">
+
+                                詳細を見る
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

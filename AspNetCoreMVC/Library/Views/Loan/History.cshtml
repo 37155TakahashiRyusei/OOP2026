@@ -1,41 +1,82 @@
-﻿@if (TempData["Message"] != null) {
-    <p style="color:red; font-weight:bold;">
-        @TempData["Message"]
-    </p>
-}
+﻿@model List<Library.Models.LoanBook>
 
-<table border="1" style="border-collapse:collapse;">
-    <tr>
-        <th style="padding:8px;">書籍名</th>
-        <th style="padding:8px;">貸出日</th>
-        <th style="padding:8px;">状態</th>
-        <th style="padding:8px;">操作</th>
-    </tr>
+<div class="container">
 
-    @foreach (var book in Model) {
-        <tr>
+    <h2 class="mb-4">
+        貸出履歴
+    </h2>
 
-            <td>@book.Title</td>
+    @if (TempData["Message"] != null) {
+        <div class="alert alert-info">
 
-            <td>
-                @book.LoanDate.ToString("yyyy/MM/dd")
-            </td>
+            @TempData["Message"]
 
-            <td>
-                @(book.IsReturned
-                    ? "返却済"
-                    : "貸出中")
-            </td>
-
-            <td>
-                @if (!book.IsReturned) {
-                    <a asp-action="Return"
-                       asp-route-id="@book.Id">
-                        返却
-                    </a>
-                }
-            </td>
-
-        </tr>
+        </div>
     }
-</table>
+
+    @if (!Model.Any()) {
+        <div class="alert alert-secondary">
+
+            貸出履歴はありません
+
+        </div>
+    } else {
+        <div class="row">
+
+            @foreach (var book in Model) {
+                <div class="col-md-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                @book.Title
+                            </h5>
+
+                            <p class="card-text">
+
+                                貸出日：
+                                @book.LoanDate.ToString("yyyy/MM/dd")
+
+                            </p>
+
+                            @if (book.IsReturned) {
+                                <span class="badge bg-success">
+
+                                    返却済
+
+                                </span>
+                            } else {
+                                <span class="badge bg-warning text-dark">
+
+                                    貸出中
+
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="card-footer bg-white">
+
+                            @if (!book.IsReturned) {
+                                <a asp-action="Return"
+                                   asp-route-id="@book.Id"
+                                   class="btn btn-danger">
+
+                                    返却する
+
+                                </a>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

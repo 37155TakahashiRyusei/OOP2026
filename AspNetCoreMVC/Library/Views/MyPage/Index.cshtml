@@ -1,90 +1,158 @@
 ﻿@using Library.Models
 
-<h2>マイページ</h2>
+<div class="container">
 
-<hr />
+    <h2 class="mb-4">
+        マイページ
+    </h2>
 
-<h3>貸出中の本</h3>
+    <div class="row">
 
-@if (!LibraryStorage.Loans.Any(x => x.UserName == LibraryStorage.CurrentUser && !x.IsReturned)) {
-    <p>貸出中の本はありません。</p>
-    } else {
-        <table border="1">
+        <!-- 貸出中 -->
 
-            <tr>
-                <th>書籍名</th>
-                <th>貸出日</th>
-            </tr>
+        <div class="col-md-4">
 
-            @foreach (var book in LibraryStorage.Loans
-                    .Where(x =>
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    貸出中の本
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (!LibraryStorage.Loans.Any(x =>
                     x.UserName == LibraryStorage.CurrentUser
                     && !x.IsReturned)) {
+                        <p>貸出中の本はありません。</p>
+                    } else {
+                        <ul class="list-group">
 
-                <tr>
-                    <td>@book.Title</td>
+                            @foreach (var book in LibraryStorage.Loans
+                            .Where(x =>
+                            x.UserName == LibraryStorage.CurrentUser
+                            && !x.IsReturned)) {
+                                <li class="list-group-item">
 
-                    <td>
-                        @book.LoanDate.ToString("yyyy/MM/dd")
-                    </td>
+                                    <strong>
+                                        @book.Title
+                                    </strong>
 
-                </tr>
-            }
+                                    <br />
 
+                                    <small>
+                                        @book.LoanDate.ToString("yyyy/MM/dd")
+                                    </small>
 
-        </table>
-}
+                                </li>
+                            }
 
-<hr />
+                        </ul>
+                    }
 
-<h3>返却済みの本</h3>
+                </div>
 
-@if (!LibraryStorage.Loans.Any(x => x.UserName == LibraryStorage.CurrentUser && x.IsReturned)) {
-    <p>返却済みの本はありません。</p>
-    } else {
-        <table border="1">
+            </div>
 
-            <tr>
-                <th>書籍名</th>
-                <th>貸出日</th>
-            </tr>
+        </div>
 
-            @foreach (var book in LibraryStorage.Loans.Where(x => x.UserName == LibraryStorage.CurrentUser && x.IsReturned)) {
-                <tr>
-                    <td>@book.Title</td>
+        <!-- 返却済み -->
 
-                    <td>
-                        @book.LoanDate.ToString("yyyy/MM/dd")
-                    </td>
-                </tr>
-            }
+        <div class="col-md-4">
 
-        </table>
-}
+            <div class="card shadow-sm mb-4">
 
-<hr />
+                <div class="card-header bg-success text-white">
 
-<h3>予約中の本</h3>
+                    返却済みの本
 
-@if (!LibraryStorage.Reservations.Any(x => x.UserName == LibraryStorage.CurrentUser)) {
-    <p>予約中の本はありません。</p>
-    } else {
-        <table border="1">
+                </div>
 
-            <tr>
-                <th>書籍名</th>
-                <th>予約日</th>
-            </tr>
+                <div class="card-body">
 
-            @foreach (var item in LibraryStorage.Reservations.Where(x => x.UserName == LibraryStorage.CurrentUser)) {
-                <tr>
-                    <td>@item.Title</td>
+                    @if (!LibraryStorage.Loans.Any(x =>
+                    x.UserName == LibraryStorage.CurrentUser
+                    && x.IsReturned)) {
+                        <p>返却済みの本はありません。</p>
+                    } else {
+                        <ul class="list-group">
 
-                    <td>
-                        @item.ReservedAt.ToString("yyyy/MM/dd")
-                    </td>
-                </tr>
-            }
+                            @foreach (var book in LibraryStorage.Loans
+                            .Where(x =>
+                            x.UserName == LibraryStorage.CurrentUser
+                            && x.IsReturned)) {
+                                <li class="list-group-item">
 
-        </table>
-}
+                                    <strong>
+                                        @book.Title
+                                    </strong>
+
+                                    <br />
+
+                                    <small>
+                                        @book.LoanDate.ToString("yyyy/MM/dd")
+                                    </small>
+
+                                </li>
+                            }
+
+                        </ul>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 予約中 -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-warning">
+
+                    予約中の本
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (!LibraryStorage.Reservations.Any(x =>
+                    x.UserName == LibraryStorage.CurrentUser)) {
+                        <p>予約中の本はありません。</p>
+                    } else {
+                        <ul class="list-group">
+
+                            @foreach (var item in LibraryStorage.Reservations
+                            .Where(x =>
+                            x.UserName == LibraryStorage.CurrentUser)) {
+                                <li class="list-group-item">
+
+                                    <strong>
+                                        @item.Title
+                                    </strong>
+
+                                    <br />
+
+                                    <small>
+                                        @item.ReservedAt.ToString("yyyy/MM/dd")
+                                    </small>
+
+                                </li>
+                            }
+
+                        </ul>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
